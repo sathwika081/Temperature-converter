@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>TEMPERATURE CONVERTER WEBSITE</h1>
+
+    <p class="desc">
+        Enter temperature in Celsius or Fahrenheit and click convert.
+    </p>
+
+    <!-- Input -->
+    <input type="text" id="tempInput" placeholder="Enter temperature">
+
+    <!-- Dropdown -->
+    <select id="unit">
+        <option value="celsius">Celsius → Fahrenheit</option>
+        <option value="fahrenheit">Fahrenheit → Celsius</option>
+        <option value="kelvin">Celsius → Kelvin</option>
+    </select>
+
+    <!-- Button -->
+    <button onclick="convertTemp()">Convert</button>
+
+    <!-- Result -->
+    <div id="result"></div>
+</div>
+
+<script>
+function convertTemp() {
+    let temp = document.getElementById("tempInput").value;
+    let unit = document.getElementById("unit").value;
+    let result = document.getElementById("result");
+
+    // Validation
+    if (temp === "" || isNaN(temp)) {
+        result.innerHTML = "⚠️ Please enter a valid number!";
+        return;
+    }
+
+    temp = parseFloat(temp);
+
+    let output;
+
+    if (unit === "celsius") {
+        output = (temp * 9/5) + 32;
+        result.innerHTML = temp + "°C = " + output.toFixed(2) + "°F";
+    }
+    else if (unit === "fahrenheit") {
+        output = (temp - 32) * 5/9;
+        result.innerHTML = temp + "°F = " + output.toFixed(2) + "°C";
+    }
+    else if (unit === "kelvin") {
+        output = temp + 273.15;
+        result.innerHTML = temp + "°C = " + output.toFixed(2) + "K";
+    }
+}
+</script>
+
+</body>
+</html>
